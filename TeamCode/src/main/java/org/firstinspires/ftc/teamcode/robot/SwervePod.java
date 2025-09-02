@@ -1,14 +1,14 @@
 package org.firstinspires.ftc.teamcode.robot;
 
-import com.ThermalEquilibrium.homeostasis.Controllers.Feedback.PIDEx;
-import com.ThermalEquilibrium.homeostasis.Parameters.PIDCoefficientsEx;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+
+import com.ThermalEquilibrium.homeostasis.Controllers.Feedback.PIDEx;
+import com.ThermalEquilibrium.homeostasis.Parameters.PIDCoefficientsEx;
 
 public class SwervePod {
   // --- Hardware ---
@@ -34,15 +34,15 @@ public class SwervePod {
 
   // ------------ Constructors ------------
   public SwervePod(String servoName, String inputName, String motorName, HardwareMap hardwareMap,
-      PIDCoefficientsEx pidCoefficients, boolean driveReversed, double angleOffsetDeg,
-      double[] offsets, Telemetry telemetry) {
+                   PIDCoefficientsEx pidCoefficients, boolean driveReversed, double angleOffsetDeg,
+                   double[] offsets, Telemetry telemetry) {
     this(servoName, inputName, motorName, hardwareMap, pidCoefficients, driveReversed, angleOffsetDeg,
-        offsets[0], offsets[1], telemetry);
+            offsets[0], offsets[1], telemetry);
   }
 
   public SwervePod(String servoName, String inputName, String motorName, HardwareMap hardwareMap,
-      PIDCoefficientsEx pidCoefficients, boolean driveReversed, double angleOffsetDeg, double xOffset,
-      double yOffset, Telemetry telemetry) {
+                   PIDCoefficientsEx pidCoefficients, boolean driveReversed, double angleOffsetDeg, double xOffset,
+                   double yOffset, Telemetry telemetry) {
     this.turnServo = hardwareMap.get(CRServo.class, servoName);
     this.turnEncoder = hardwareMap.get(AnalogInput.class, inputName);
     this.driveMotor = hardwareMap.get(DcMotor.class, motorName);
@@ -68,7 +68,7 @@ public class SwervePod {
   public void move(double targetAngleDeg, double drivePower) {
     // Current absolute angle from encoder (deg), corrected by calibration offset
     telemetry.addData("Raw Input Angle ", Math.toDegrees(targetAngleDeg));
-    double actualDeg = normalize0To360(getRawAngleDeg() + angleOffsetDeg);
+    double actualDeg = normalize0To360(getRawAngleDeg() - angleOffsetDeg);
     double desiredDeg = normalize0To360(Math.toDegrees(targetAngleDeg));
 
     // Shortest-path error in [-180, 180]
@@ -107,9 +107,13 @@ public class SwervePod {
   }
 
   // ------------ Helpers ------------
-  private double getRawAngleDeg() {
+  public double getRawAngleDeg() {
     // Map 0–3.3 V -> 0–360°
     return (turnEncoder.getVoltage() / ANALOG_REF_V) * 360.0;
+  }
+
+  public double getOffsetAngleDeg() {
+    return normalize0To360(getRawAngleDeg() - angleOffsetDeg);
   }
 
   private static double normalize0To360(double deg) {
