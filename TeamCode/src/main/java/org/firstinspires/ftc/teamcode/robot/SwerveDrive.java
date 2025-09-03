@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.robot;
 
+import com.ThermalEquilibrium.homeostasis.Parameters.PIDCoefficients;
 import com.ThermalEquilibrium.homeostasis.Parameters.PIDCoefficientsEx;
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -20,32 +21,37 @@ public class SwerveDrive implements IDrive {
   public static double kP = 0.005;
   public static double kD = 0.001;
 
-  PIDCoefficientsEx swervePid1 = new PIDCoefficientsEx(kP, 0, kD, 99999, 0, 1);
-  PIDCoefficientsEx swervePid2 = new PIDCoefficientsEx(kP, 0, kD, 99999, 0, 1);
-  PIDCoefficientsEx swervePid3 = new PIDCoefficientsEx(kP, 0, kD, 99999, 0, 1);
-  PIDCoefficientsEx swervePid4 = new PIDCoefficientsEx(kP, 0, kD, 99999, 0, 1);
+  PIDCoefficients swervePid0 = new PIDCoefficients(kP, 0, kD);
+  PIDCoefficients swervePid1 = new PIDCoefficients(kP, 0, kD);
+  PIDCoefficients swervePid2 = new PIDCoefficients(kP, 0, kD);
+  PIDCoefficients swervePid3 = new PIDCoefficients(kP, 0, kD);
 
   /**
    * Constructs a SwerveDrive with the specified pods.
    *
    * @param imu         The IMUWrapper used for orientation and heading.
-   * @param pod1Offsets Offsets for the first pod (xOffset, yOffset).
-   * @param pod2Offsets Offsets for the second pod (xOffset, yOffset).
-   * @param pod3Offsets Offsets for the third pod (xOffset, yOffset).
-   * @param pod4Offsets Offsets for the fourth pod (xOffset, yOffset).
+   * @param pod0Offsets Offsets for the first pod (xOffset, yOffset).
+   * @param pod1Offsets Offsets for the second pod (xOffset, yOffset).
+   * @param pod2Offsets Offsets for the third pod (xOffset, yOffset).
+   * @param pod3Offsets Offsets for the fourth pod (xOffset, yOffset).
    */
-  public SwerveDrive(HardwareMap hardwareMap, IMUWrapper imu, double[] pod1Offsets, double[] pod2Offsets,
-                     double[] pod3Offsets, double[] pod4Offsets, Telemetry telemetry) {
+  public SwerveDrive(HardwareMap hardwareMap, IMUWrapper imu, double[] pod0Offsets, double[] pod1Offsets,
+                     double[] pod2Offsets, double[] pod3Offsets, Telemetry telemetry) {
     pods = new SwervePod[4];
-    pods[0] = new SwervePod("swerveServo1", "swerveInput1", "swerveMotor1", hardwareMap, swervePid1,
+    //ss = swerve servo, se = swerve encoder, sm = swerve motor
+    pods[0] = new SwervePod("ss0", "se0", "sm0", hardwareMap, swervePid0,
+            false, 0, pod0Offsets, telemetry);
+    pods[1] = new SwervePod("ss1", "se1", "sm1", hardwareMap, swervePid1,
             false, 0, pod1Offsets, telemetry);
-    pods[1] = new SwervePod("swerveServo2", "swerveInput2", "swerveMotor2", hardwareMap, swervePid2,
+    pods[2] = new SwervePod("ss2", "se2", "sm2", hardwareMap, swervePid2,
             false, 0, pod2Offsets, telemetry);
-    pods[2] = new SwervePod("swerveServo3", "swerveInput3", "swerveMotor3", hardwareMap, swervePid3,
+    pods[3] = new SwervePod("ss3", "se3", "sm3", hardwareMap, swervePid3,
             false, 0, pod3Offsets, telemetry);
-    pods[3] = new SwervePod("swerveServo4", "swerveInput4", "swerveMotor4", hardwareMap, swervePid4,
-            false, 0, pod4Offsets, telemetry);
     this.imu = imu;
+  }
+
+  public SwerveDrive(HardwareMap hardwareMap, IMUWrapper imu, Telemetry telemetry){
+    this(hardwareMap, imu, new double[] {-174.5, 143.8745}, new double[] {174.5, 143.8745}, new double[] {-174.5, -143.8745}, new double[] {174.5, -143.8745}, telemetry);
   }
 
   @Override

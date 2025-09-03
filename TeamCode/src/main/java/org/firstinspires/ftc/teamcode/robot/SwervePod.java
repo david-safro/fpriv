@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.robot;
 
+import com.ThermalEquilibrium.homeostasis.Controllers.Feedback.BasicPID;
+import com.ThermalEquilibrium.homeostasis.Parameters.PIDCoefficients;
 import com.qualcomm.robotcore.hardware.AnalogInput;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -17,7 +19,7 @@ public class SwervePod {
   private final DcMotor driveMotor; // wheel drive motor
 
   // --- Control ---
-  private final PIDEx turnPID; // PID for azimuth control
+  private final BasicPID turnPID; // PID for azimuth control
 
   // --- Geometry / calibration ---
   private final double angleOffsetDeg; // mechanical/electrical zero offset (deg)
@@ -34,20 +36,20 @@ public class SwervePod {
 
   // ------------ Constructors ------------
   public SwervePod(String servoName, String inputName, String motorName, HardwareMap hardwareMap,
-                   PIDCoefficientsEx pidCoefficients, boolean driveReversed, double angleOffsetDeg,
+                   PIDCoefficients pidCoefficients, boolean driveReversed, double angleOffsetDeg,
                    double[] offsets, Telemetry telemetry) {
     this(servoName, inputName, motorName, hardwareMap, pidCoefficients, driveReversed, angleOffsetDeg,
             offsets[0], offsets[1], telemetry);
   }
 
   public SwervePod(String servoName, String inputName, String motorName, HardwareMap hardwareMap,
-                   PIDCoefficientsEx pidCoefficients, boolean driveReversed, double angleOffsetDeg, double xOffset,
+                   PIDCoefficients pidCoefficients, boolean driveReversed, double angleOffsetDeg, double xOffset,
                    double yOffset, Telemetry telemetry) {
     this.turnServo = hardwareMap.get(CRServo.class, servoName);
     this.turnEncoder = hardwareMap.get(AnalogInput.class, inputName);
     this.driveMotor = hardwareMap.get(DcMotor.class, motorName);
 
-    this.turnPID = new PIDEx(pidCoefficients);
+    this.turnPID = new BasicPID(pidCoefficients);
     this.angleOffsetDeg = angleOffsetDeg;
     this.xOffset = xOffset;
     this.yOffset = yOffset;
