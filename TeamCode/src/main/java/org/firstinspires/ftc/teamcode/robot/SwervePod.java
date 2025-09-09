@@ -42,6 +42,11 @@ public class SwervePod {
             offsets[0], offsets[1], telemetry);
   }
 
+
+  public void setServoPower(double power) {
+      turnServo.setPower(power);
+  }
+
   public SwervePod(String servoName, String inputName, String motorName, HardwareMap hardwareMap,
                    PIDCoefficients pidCoefficients, boolean driveReversed, double angleOffsetDeg, double xOffset,
                    double yOffset, Telemetry telemetry) {

@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import com.ThermalEquilibrium.homeostasis.Controllers.Feedback.BasicPID;
 import com.ThermalEquilibrium.homeostasis.Parameters.PIDCoefficients;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -13,13 +12,18 @@ public class GetZeroValues extends LinearOpMode {
     SwervePod swervePod2;
     SwervePod swervePod3;
 
-    PIDCoefficients zero = new PIDCoefficients(0,0,0);
+    PIDCoefficients zeroPid = new PIDCoefficients(0,0,0);
     @Override
     public void runOpMode() throws InterruptedException {
-        swervePod0 = new SwervePod("ss0", "se0", "sm0", hardwareMap, zero, false, 0, -174.5, 143.8745, telemetry);
-        swervePod1 = new SwervePod("ss1", "se1", "sm1", hardwareMap, zero, false, 0, 174.5, 143.8745, telemetry);
-        swervePod2 = new SwervePod("ss2", "se2", "sm2", hardwareMap, zero, false, 0, -174.5, -143.8745, telemetry);
-        swervePod3 = new SwervePod("ss3", "se3", "sm3", hardwareMap, zero, false, 0, 174.5, -143.8745, telemetry);
+        swervePod0 = new SwervePod("ss0", "se0", "sm0", hardwareMap, zeroPid, false, 0, -174.5, 143.8745, telemetry);
+        swervePod1 = new SwervePod("ss1", "se1", "sm1", hardwareMap, zeroPid, false, 0, 174.5, 143.8745, telemetry);
+        swervePod2 = new SwervePod("ss2", "se2", "sm2", hardwareMap, zeroPid, false, 0, -174.5, -143.8745, telemetry);
+        swervePod3 = new SwervePod("ss3", "se3", "sm3", hardwareMap, zeroPid, false, 0, 174.5, -143.8745, telemetry);
+
+        swervePod0.setServoPower(0);
+        swervePod1.setServoPower(0);
+        swervePod2.setServoPower(0);
+        swervePod3.setServoPower(0);
 
         waitForStart();
 
