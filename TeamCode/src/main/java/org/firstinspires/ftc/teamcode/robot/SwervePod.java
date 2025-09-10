@@ -36,9 +36,9 @@ public class SwervePod {
 
   // ------------ Constructors ------------
   public SwervePod(String servoName, String inputName, String motorName, HardwareMap hardwareMap,
-                   PIDCoefficients pidCoefficients, boolean driveReversed, double angleOffsetDeg,
+                   PIDCoefficients pidCoefficients, boolean driveReversed,boolean servoReversed, double angleOffsetDeg,
                    double[] offsets, Telemetry telemetry) {
-    this(servoName, inputName, motorName, hardwareMap, pidCoefficients, driveReversed, angleOffsetDeg,
+    this(servoName, inputName, motorName, hardwareMap, pidCoefficients, driveReversed, servoReversed, angleOffsetDeg,
             offsets[0], offsets[1], telemetry);
   }
 
@@ -48,7 +48,7 @@ public class SwervePod {
   }
 
   public SwervePod(String servoName, String inputName, String motorName, HardwareMap hardwareMap,
-                   PIDCoefficients pidCoefficients, boolean driveReversed, double angleOffsetDeg, double xOffset,
+                   PIDCoefficients pidCoefficients, boolean driveReversed, boolean servoReversed, double angleOffsetDeg, double xOffset,
                    double yOffset, Telemetry telemetry) {
     this.turnServo = hardwareMap.get(CRServo.class, servoName);
     this.turnEncoder = hardwareMap.get(AnalogInput.class, inputName);
@@ -66,7 +66,11 @@ public class SwervePod {
     driveMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     if (driveReversed)
       driveMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+
+    if (servoReversed)
+      turnServo.setDirection(DcMotorSimple.Direction.REVERSE);
   }
+
 
   // ------------ Public API ------------
   /**

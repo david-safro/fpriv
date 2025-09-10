@@ -15,10 +15,10 @@ public class GetZeroValues extends LinearOpMode {
     PIDCoefficients zeroPid = new PIDCoefficients(0,0,0);
     @Override
     public void runOpMode() throws InterruptedException {
-        swervePod0 = new SwervePod("ss0", "se0", "sm0", hardwareMap, zeroPid, false, 0, -174.5, 143.8745, telemetry);
-        swervePod1 = new SwervePod("ss1", "se1", "sm1", hardwareMap, zeroPid, false, 0, 174.5, 143.8745, telemetry);
-        swervePod2 = new SwervePod("ss2", "se2", "sm2", hardwareMap, zeroPid, false, 0, -174.5, -143.8745, telemetry);
-        swervePod3 = new SwervePod("ss3", "se3", "sm3", hardwareMap, zeroPid, false, 0, 174.5, -143.8745, telemetry);
+        swervePod0 = new SwervePod("ss0", "se0", "sm0", hardwareMap, zeroPid, false, true, 228, -174.5, 143.8745, telemetry);
+        swervePod1 = new SwervePod("ss1", "se1", "sm1", hardwareMap, zeroPid, false, false, 87.49, 174.5, 143.8745, telemetry);
+        swervePod2 = new SwervePod("ss2", "se2", "sm2", hardwareMap, zeroPid, false, false, 164.4, -174.5, -143.8745, telemetry);
+        swervePod3 = new SwervePod("ss3", "se3", "sm3", hardwareMap, zeroPid, false, true, 264.436, 174.5, -143.8745, telemetry);
 
         swervePod0.setServoPower(0);
         swervePod1.setServoPower(0);

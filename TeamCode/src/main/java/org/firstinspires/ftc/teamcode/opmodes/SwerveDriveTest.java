@@ -14,15 +14,14 @@ public class SwerveDriveTest extends LinearOpMode {
 
   @Override
   public void runOpMode() {
-    swerveDrive = new SwerveDrive(hardwareMap, new IMUWrapper(hardwareMap), new double[] { 5, 6 },
-        new double[] { -5, 6 }, new double[] { 5, -6 }, new double[] { -5, -6 }, telemetry);
+    swerveDrive = new SwerveDrive(hardwareMap, new IMUWrapper(hardwareMap), telemetry);
 
     joystickWrapper = new JoystickWrapper(gamepad1, gamepad2);
 
     waitForStart();
 
     while (opModeIsActive()) {
-      swerveDrive.update(telemetry, joystickWrapper, 1.0, 1.0);
+      swerveDrive.updateRaw(telemetry, false, 0,0, 0.5, 0, 1.0, 1.0);
       telemetry.update();
     }
   }
