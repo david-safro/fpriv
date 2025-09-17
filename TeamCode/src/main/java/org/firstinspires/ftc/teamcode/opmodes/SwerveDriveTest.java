@@ -21,7 +21,8 @@ public class SwerveDriveTest extends LinearOpMode {
     waitForStart();
 
     while (opModeIsActive()) {
-      swerveDrive.updateRaw(telemetry, false, 0,0, 0.5, 0, 1.0, 1.0);
+      //swerveDrive.updateRaw(telemetry, false, 0,0, 0.5, 0, 1.0, 1.0);
+      swerveDrive.update(telemetry,joystickWrapper,1,1);
       telemetry.update();
     }
   }

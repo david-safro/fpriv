@@ -39,14 +39,14 @@ public class SwerveDrive implements IDrive {
                      double[] pod2Offsets, double[] pod3Offsets, Telemetry telemetry) {
     pods = new SwervePod[4];
     //ss = swerve servo, se = swerve encoder, sm = swerve motor
-    pods[0] = new SwervePod("ss0", "se0", "sm0", hardwareMap, swervePid0,
-            false, true, 228, pod0Offsets, telemetry);
+    pods[2] = new SwervePod("ss2", "se2", "sm2", hardwareMap, swervePid0,
+            true, false, 178-14.6, pod0Offsets, telemetry);
     pods[1] = new SwervePod("ss1", "se1", "sm1", hardwareMap, swervePid1,
             false, false, 87.49, pod1Offsets, telemetry);
-    pods[2] = new SwervePod("ss2", "se2", "sm2", hardwareMap, swervePid2,
-            false, false, 164.4, pod2Offsets, telemetry);
-    pods[3] = new SwervePod("ss3", "se3", "sm3", hardwareMap, swervePid3,
-            false, true, 264.436, pod3Offsets, telemetry);
+    pods[3] = new SwervePod("ss3", "se3", "sm3", hardwareMap, swervePid2,
+            true, false, 164.4 - 53.8, pod2Offsets, telemetry);
+    pods[0] = new SwervePod("ss0", "se0", "sm0", hardwareMap, swervePid3,
+            false, false, 114.535 + 62.9, pod3Offsets, telemetry);
     this.imu = imu;
   }
 

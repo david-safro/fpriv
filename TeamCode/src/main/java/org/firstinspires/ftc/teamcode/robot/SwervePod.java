@@ -11,6 +11,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 import com.ThermalEquilibrium.homeostasis.Controllers.Feedback.PIDEx;
 import com.ThermalEquilibrium.homeostasis.Parameters.PIDCoefficientsEx;
+import com.qualcomm.robotcore.hardware.Servo;
 
 public class SwervePod {
   // --- Hardware ---
@@ -68,7 +69,7 @@ public class SwervePod {
       driveMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
     if (servoReversed)
-      turnServo.setDirection(DcMotorSimple.Direction.REVERSE);
+      turnServo.setDirection(CRServo.Direction.REVERSE);
   }
 
 
