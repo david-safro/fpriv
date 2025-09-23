@@ -36,35 +36,36 @@ public class SwerveDrive implements IDrive {
    * @param pod3Offsets Offsets for the fourth pod (xOffset, yOffset).
    */
   public SwerveDrive(HardwareMap hardwareMap, IMUWrapper imu, double[] pod0Offsets, double[] pod1Offsets,
-                     double[] pod2Offsets, double[] pod3Offsets, Telemetry telemetry) {
+      double[] pod2Offsets, double[] pod3Offsets, Telemetry telemetry) {
     pods = new SwervePod[4];
-    //ss = swerve servo, se = swerve encoder, sm = swerve motor
-    pods[2] = new SwervePod("ss2", "se2", "sm2", hardwareMap, swervePid0,
-            true, false, 178-14.6, pod0Offsets, telemetry);
-    pods[1] = new SwervePod("ss1", "se1", "sm1", hardwareMap, swervePid1,
-            false, false, 87.49, pod1Offsets, telemetry);
-    pods[3] = new SwervePod("ss3", "se3", "sm3", hardwareMap, swervePid2,
-            true, false, 164.4 - 53.8, pod2Offsets, telemetry);
-    pods[0] = new SwervePod("ss0", "se0", "sm0", hardwareMap, swervePid3,
-            false, false, 114.535 + 62.9, pod3Offsets, telemetry);
+    // ss = swerve servo, se = swerve encoder, sm = swerve motor
+    pods[2] = new SwervePod("ss2", "se2", "sm2", hardwareMap, swervePid0, true, false, 178 - 14.6,
+        pod0Offsets, telemetry);
+    pods[1] = new SwervePod("ss1", "se1", "sm1", hardwareMap, swervePid1, false, false, 87.49,
+        pod1Offsets, telemetry);
+    pods[3] = new SwervePod("ss3", "se3", "sm3", hardwareMap, swervePid2, true, false, 164.4 - 53.8,
+        pod2Offsets, telemetry);
+    pods[0] = new SwervePod("ss0", "se0", "sm0", hardwareMap, swervePid3, false, false, 114.535 + 62.9,
+        pod3Offsets, telemetry);
     this.imu = imu;
   }
 
-  public SwerveDrive(HardwareMap hardwareMap, IMUWrapper imu, Telemetry telemetry){
-    this(hardwareMap, imu, new double[] {-174.5, 143.8745}, new double[] {174.5, 143.8745}, new double[] {-174.5, -143.8745}, new double[] {174.5, -143.8745}, telemetry);
+  public SwerveDrive(HardwareMap hardwareMap, IMUWrapper imu, Telemetry telemetry) {
+    this(hardwareMap, imu, new double[] { -174.5, 143.8745 }, new double[] { 174.5, 143.8745 },
+        new double[] { -174.5, -143.8745 }, new double[] { 174.5, -143.8745 }, telemetry);
   }
 
   @Override
   public void update(Telemetry telemetry, JoystickWrapper joystickWrapper, double speed,
-                     double rotSpeed) {
+      double rotSpeed) {
     updateRaw(telemetry, joystickWrapper.gamepad1GetLeftStickDown(),
-            joystickWrapper.gamepad1GetLeftStickX(), joystickWrapper.gamepad1GetLeftStickY(),
-            joystickWrapper.gamepad1GetRightStickX(), joystickWrapper.gamepad1GetRightStickY(), speed,
-            rotSpeed);
+        joystickWrapper.gamepad1GetLeftStickX(), joystickWrapper.gamepad1GetLeftStickY(),
+        joystickWrapper.gamepad1GetRightStickX(), joystickWrapper.gamepad1GetRightStickY(), speed,
+        rotSpeed);
   }
 
   public void updateRaw(Telemetry telemetry, boolean isLeftStickPressed, double leftStickX,
-                        double leftStickY, double rightStickX, double rightStickY, double speed, double rotSpeed) {
+      double leftStickY, double rightStickX, double rightStickY, double speed, double rotSpeed) {
     double y = -leftStickY;
     double x = leftStickX;
     double rx = (Math.abs(rightStickX) < 0.05) ? 0 : rightStickX * rotSpeed;
@@ -75,12 +76,14 @@ public class SwerveDrive implements IDrive {
       SwervePod pod = pods[podNum];
       Vector rawTrans = new Vector(x, y);
       Vector translation = rawTrans.getMagnitude() < 0.05 ? new Vector(0, 0)
-              : rawTrans.rotate(-imu.getHeading()).multiply(speed);
+          : rawTrans.rotate(-imu.getHeading()).multiply(speed);
       telemetry.addData("IMU Heading", imu.getHeadingDegrees());
-      Vector rotation = (new Vector(-pod.getYOffset(), pod.getXOffset()));
+      Vector rotation = (new Vector(pod.getXOffset(), pod.getYOffset()));
+
+      rotation = rotation.rotate(Math.PI / 2);
 
       rotation = rotation.divide(rotation.getMagnitude() == 0 ? 1 : rotation.getMagnitude()); // Normalize
-      rotation = rotation.multiply(rx);
+      rotation = rotation.multiply(-rx);
       // input
       podVectors[podNum] = translation.add(rotation);
     }
