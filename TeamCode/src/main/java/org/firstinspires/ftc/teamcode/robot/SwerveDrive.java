@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.interfaces.IDrive;
 import org.firstinspires.ftc.teamcode.interfaces.IDrive.DriveMode;
+import org.firstinspires.ftc.teamcode.opmodes.GetZeroValues;
 import org.firstinspires.ftc.teamcode.robot.SwervePod;
 import org.firstinspires.ftc.teamcode.robot.Vector;
 import org.firstinspires.ftc.teamcode.wrappers.IMUWrapper;
@@ -39,22 +40,26 @@ public class SwerveDrive implements IDrive {
       double[] pod2Offsets, double[] pod3Offsets, Telemetry telemetry) {
     pods = new SwervePod[4];
     // ss = swerve servo, se = swerve encoder, sm = swerve motor
-    pods[2] = new SwervePod("ss2", "se2", "sm2", hardwareMap, swervePid0, true, false, 178 - 14.6,
-        pod0Offsets, telemetry);
-    pods[1] = new SwervePod("ss1", "se1", "sm1", hardwareMap, swervePid1, false, false, 87.49,
-        pod1Offsets, telemetry);
-    pods[3] = new SwervePod("ss3", "se3", "sm3", hardwareMap, swervePid2, true, false, 164.4 - 53.8,
+    pods[2] = new SwervePod("ss2", "se2", "sm2", hardwareMap, swervePid0, true, false, GetZeroValues.offset2,
         pod2Offsets, telemetry);
-    pods[0] = new SwervePod("ss0", "se0", "sm0", hardwareMap, swervePid3, false, false, 114.535 + 62.9,
+    pods[1] = new SwervePod("ss1", "se1", "sm1", hardwareMap, swervePid1, false, false,  GetZeroValues.offset1,
+        pod1Offsets, telemetry);
+    pods[3] = new SwervePod("ss3", "se3", "sm3", hardwareMap, swervePid2, true, false,  GetZeroValues.offset3,
         pod3Offsets, telemetry);
+    pods[0] = new SwervePod("ss0", "se0", "sm0", hardwareMap, swervePid3, false, false,  GetZeroValues.offset0,
+        pod0Offsets, telemetry);
     this.imu = imu;
   }
 
   public SwerveDrive(HardwareMap hardwareMap, IMUWrapper imu, Telemetry telemetry) {
-    this(hardwareMap, imu, new double[] { -174.5, 143.8745 }, new double[] { 174.5, 143.8745 },
-        new double[] { -174.5, -143.8745 }, new double[] { 174.5, -143.8745 }, telemetry);
+    this(hardwareMap, imu, new double[] { 174.5, -143.8745 }, new double[] { 174.5, 143.8745 },
+        new double[] { -174.5, 143.8745 }, new double[] { -174.5, -143.8745 }, telemetry);
   }
 
+  /*public SwerveDrive(HardwareMap hardwareMap, IMUWrapper imu, Telemetry telemetry) {
+    this(hardwareMap, imu, new double[] { 1, -1 }, new double[] { 1, 1 },
+            new double[] { -1, 1 }, new double[] { -1, -1 }, telemetry);
+  }*/
   @Override
   public void update(Telemetry telemetry, JoystickWrapper joystickWrapper, double speed,
       double rotSpeed) {
@@ -96,7 +101,7 @@ public class SwerveDrive implements IDrive {
     }
     for (int podNum = 0; podNum < pods.length; podNum++) {
       Vector finalVector = podVectors[podNum].divide(maxMagnitude); // Normalize vectors
-      pods[podNum].move(finalVector.getArgument(), finalVector.getMagnitude());
+      pods[podNum].move(2*Math.PI-finalVector.getArgument(), finalVector.getMagnitude());
     }
   }
 

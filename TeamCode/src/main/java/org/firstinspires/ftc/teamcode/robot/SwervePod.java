@@ -77,18 +77,20 @@ public class SwervePod {
   /**
    * Command this pod to a wheel heading (degrees) and drive power [-1, 1]. Adds
    */
-  public void move(double targetAngleDeg, double drivePower) {
+  public void move(double targetAngleRad, double drivePower) {
+
+    telemetry.addData("Raw Pod Angle", Math.toDegrees(targetAngleRad));
     // Current absolute angle from encoder (deg), corrected by calibration offset
-    telemetry.addData("Raw Input Angle ", Math.toDegrees(targetAngleDeg));
-    double actualDeg = normalize0To360(getRawAngleDeg() - angleOffsetDeg);
-    double desiredDeg = normalize0To360(Math.toDegrees(targetAngleDeg));
+    telemetry.addData("Raw Input Angle ", Math.toDegrees(targetAngleRad));
+    double actualDeg = normalizeNeg180To180(getRawAngleDeg() - angleOffsetDeg);
+    double desiredDeg = normalizeNeg180To180(Math.toDegrees(targetAngleRad) + 90);
 
     // Shortest-path error in [-180, 180]
     double error = shortestAngleToTarget(actualDeg, desiredDeg);
 
     // Minimize rotation: flip + invert drive if > 90°
     if (Math.abs(error) > 90.0) {
-      desiredDeg = normalize0To360(desiredDeg + 180.0);
+      desiredDeg = normalizeNeg180To180(desiredDeg + 180.0);
       drivePower = -drivePower;
       error = shortestAngleToTarget(actualDeg, desiredDeg);
     }
@@ -107,6 +109,7 @@ public class SwervePod {
       telemetry.addData(servoLabel + " Angle", actualDeg);
       telemetry.addData(servoLabel + " Target", desiredDeg);
       telemetry.addData(servoLabel + " Turn Power", turnPower);
+      telemetry.addData(servoLabel + " Motor Power", drivePower);
     }
   }
 
@@ -134,6 +137,17 @@ public class SwervePod {
       deg += 360.0;
     return deg;
   }
+
+  private static double normalizeNeg180To180(double deg) {
+    deg = deg % 360.0;
+    if (deg < -180)
+      deg += 360.0;
+    else if (deg > 180) {
+      deg -= 360.0;
+    }
+    return deg;
+  }
+
 
   /** Smallest signed delta from current to target in [-180, 180]. */
   private static double shortestAngleToTarget(double current, double target) {
