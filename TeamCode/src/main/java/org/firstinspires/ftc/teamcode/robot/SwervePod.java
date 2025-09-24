@@ -33,24 +33,23 @@ public class SwervePod {
   // REV analog reference voltage (0–3.3 V)
   private static final double ANALOG_REF_V = 3.3;
 
-//  Telemetry telemetry;
+  // Telemetry telemetry;
 
   // ------------ Constructors ------------
   public SwervePod(String servoName, String inputName, String motorName, HardwareMap hardwareMap,
-                   PIDCoefficients pidCoefficients, boolean driveReversed,boolean servoReversed, double angleOffsetDeg,
-                   double[] offsets, Telemetry telemetry) {
-    this(servoName, inputName, motorName, hardwareMap, pidCoefficients, driveReversed, servoReversed, angleOffsetDeg,
-            offsets[0], offsets[1], telemetry);
+      PIDCoefficients pidCoefficients, boolean driveReversed, boolean servoReversed,
+      double angleOffsetDeg, double[] offsets, Telemetry telemetry) {
+    this(servoName, inputName, motorName, hardwareMap, pidCoefficients, driveReversed, servoReversed,
+        angleOffsetDeg, offsets[0], offsets[1], telemetry);
   }
 
-
   public void setServoPower(double power) {
-      turnServo.setPower(power);
+    turnServo.setPower(power);
   }
 
   public SwervePod(String servoName, String inputName, String motorName, HardwareMap hardwareMap,
-                   PIDCoefficients pidCoefficients, boolean driveReversed, boolean servoReversed, double angleOffsetDeg, double xOffset,
-                   double yOffset, Telemetry telemetry) {
+      PIDCoefficients pidCoefficients, boolean driveReversed, boolean servoReversed,
+      double angleOffsetDeg, double xOffset, double yOffset, Telemetry telemetry) {
     this.turnServo = hardwareMap.get(CRServo.class, servoName);
     this.turnEncoder = hardwareMap.get(AnalogInput.class, inputName);
     this.driveMotor = hardwareMap.get(DcMotor.class, motorName);
@@ -71,7 +70,6 @@ public class SwervePod {
     if (servoReversed)
       turnServo.setDirection(CRServo.Direction.REVERSE);
   }
-
 
   // ------------ Public API ------------
   /**
@@ -100,7 +98,12 @@ public class SwervePod {
 
     // PIDEx.calculate(setpoint, measurement) -> servo command; clamp to [-1, 1]
     double turnPower = -clamp(turnPID.calculate(setpointDeg, actualDeg), -1.0, 1.0);
-    turnServo.setPower(turnPower);
+    turnServo.setPower(drivePower == 0 && (desiredDeg == 90.0 || desiredDeg == -90) ? 0 : turnPower); // if
+                                                                                                      // no
+                                                                                                      // joystick
+                                                                                                      // the
+    // servos shouldn't change
+    // angle
 
     // Drive motor after finalizing direction/flip logic
     driveMotor.setPower(drivePower);
@@ -147,7 +150,6 @@ public class SwervePod {
     }
     return deg;
   }
-
 
   /** Smallest signed delta from current to target in [-180, 180]. */
   private static double shortestAngleToTarget(double current, double target) {
