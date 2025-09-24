@@ -10,8 +10,10 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
  * Minimal IMU wrapper for the Control Hub's universal IMU (SDK 8.1+).
  *
  * <p>
- * Core functionality: retrieves the robot's heading (yaw) with a fixed offset. Defaults: - headingOffset
- * = PI/2 radians (90°) - getHeading() returns radians normalized to [-PI, PI] - getHeadingDegrees()
+ * Core functionality: retrieves the robot's heading (yaw) with a fixed offset.
+ * Defaults: - headingOffset
+ * = PI/2 radians (90°) - getHeading() returns radians normalized to [-PI, PI] -
+ * getHeadingDegrees()
  * returns degrees normalized to [-180, 180]
  */
 public class IMUWrapper {
@@ -23,13 +25,16 @@ public class IMUWrapper {
    * Initializes the IMU with logo up / USB forward orientation.
    *
    * @param hardwareMap the OpMode's hardwareMap
-   * @param imuName     the configured name of the IMU
    */
-
   public IMUWrapper(HardwareMap hardwareMap) {
     this(hardwareMap, "imu");
   }
-
+  /**
+   * Initializes the IMU with logo up / USB forward orientation.
+   *
+   * @param hardwareMap the OpMode's hardwareMap
+   * @param imuName     the configured name of the IMU
+   */
   public IMUWrapper(HardwareMap hardwareMap, String imuName) {
     imu = hardwareMap.get(IMU.class, imuName);
     RevHubOrientationOnRobot orientation = new RevHubOrientationOnRobot(
@@ -39,8 +44,13 @@ public class IMUWrapper {
     imu.initialize(params);
   }
 
+  public void resetYaw() {
+    imu.resetYaw();
+  }
+
   /**
-   * Returns the robot's heading in radians, applying the fixed offset and normalizing to [-PI, PI].
+   * Returns the robot's heading in radians, applying the fixed offset and
+   * normalizing to [-PI, PI].
    *
    * @return heading in radians
    */
@@ -50,7 +60,8 @@ public class IMUWrapper {
   }
 
   /**
-   * Returns the robot's heading in degrees, applying the fixed offset and normalizing to [-180, 180].
+   * Returns the robot's heading in degrees, applying the fixed offset and
+   * normalizing to [-180, 180].
    *
    * @return heading in degrees
    */

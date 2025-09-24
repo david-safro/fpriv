@@ -11,18 +11,22 @@ import org.firstinspires.ftc.teamcode.wrappers.JoystickWrapper;
 public class SwerveDriveTest extends LinearOpMode {
   JoystickWrapper joystickWrapper;
   SwerveDrive swerveDrive;
+  IMUWrapper imu;
 
   @Override
   public void runOpMode() {
-    swerveDrive = new SwerveDrive(hardwareMap, new IMUWrapper(hardwareMap), telemetry);
+    imu = new IMUWrapper(hardwareMap);
+    imu.resetYaw();
+
+    swerveDrive = new SwerveDrive(hardwareMap, imu, telemetry);
 
     joystickWrapper = new JoystickWrapper(gamepad1, gamepad2);
 
     waitForStart();
 
     while (opModeIsActive()) {
-     // swerveDrive.updateRaw(telemetry, false, 0,0, -0.5, 0, 1.0, 1.0);
-      swerveDrive.update(telemetry,joystickWrapper,1,1);
+      // swerveDrive.updateRaw(telemetry, false, 0,0, -0.5, 0, 1.0, 1.0);
+      swerveDrive.update(telemetry, joystickWrapper, 1, 1);
       telemetry.update();
     }
   }
