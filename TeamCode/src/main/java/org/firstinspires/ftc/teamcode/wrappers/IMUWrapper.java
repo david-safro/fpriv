@@ -10,10 +10,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
  * Minimal IMU wrapper for the Control Hub's universal IMU (SDK 8.1+).
  *
  * <p>
- * Core functionality: retrieves the robot's heading (yaw) with a fixed offset.
- * Defaults: - headingOffset
- * = PI/2 radians (90°) - getHeading() returns radians normalized to [-PI, PI] -
- * getHeadingDegrees()
+ * Core functionality: retrieves the robot's heading (yaw) with a fixed offset. Defaults: - headingOffset
+ * = PI/2 radians (90°) - getHeading() returns radians normalized to [-PI, PI] - getHeadingDegrees()
  * returns degrees normalized to [-180, 180]
  */
 public class IMUWrapper {
@@ -40,7 +38,7 @@ public class IMUWrapper {
     imu = hardwareMap.get(IMU.class, imuName);
     RevHubOrientationOnRobot orientation = new RevHubOrientationOnRobot(
         RevHubOrientationOnRobot.LogoFacingDirection.UP,
-        RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
+        RevHubOrientationOnRobot.UsbFacingDirection.RIGHT);
     IMU.Parameters params = new IMU.Parameters(orientation);
     imu.initialize(params);
 
@@ -52,8 +50,7 @@ public class IMUWrapper {
   }
 
   /**
-   * Returns the robot's heading in radians, applying the fixed offset and
-   * normalizing to [-PI, PI].
+   * Returns the robot's heading in radians, applying the fixed offset and normalizing to [-PI, PI].
    *
    * @return heading in radians
    */
@@ -63,8 +60,7 @@ public class IMUWrapper {
   }
 
   /**
-   * Returns the robot's heading in degrees, applying the fixed offset and
-   * normalizing to [-180, 180].
+   * Returns the robot's heading in degrees, applying the fixed offset and normalizing to [-180, 180].
    *
    * @return heading in degrees
    */
