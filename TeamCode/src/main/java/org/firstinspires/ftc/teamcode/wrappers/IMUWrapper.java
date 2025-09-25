@@ -29,6 +29,7 @@ public class IMUWrapper {
   public IMUWrapper(HardwareMap hardwareMap) {
     this(hardwareMap, "imu");
   }
+
   /**
    * Initializes the IMU with logo up / USB forward orientation.
    *
@@ -42,6 +43,8 @@ public class IMUWrapper {
         RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
     IMU.Parameters params = new IMU.Parameters(orientation);
     imu.initialize(params);
+
+    resetHeadingOffset();
   }
 
   public void resetYaw() {
@@ -81,7 +84,7 @@ public class IMUWrapper {
 
   /** Resets the heading offset back to the default PI/2 radians (90°). */
   public void resetHeadingOffset() {
-    this.headingOffset = Math.PI / 2;
+    this.headingOffset = 0;
   }
 
   // Normalize angle to [-PI, PI]
