@@ -13,6 +13,9 @@ public class SwerveDriveTest extends LinearOpMode {
   SwerveDrive swerveDrive;
   IMUWrapper imu;
 
+
+  double speed;
+  double rotSpeed;
   @Override
   public void runOpMode() {
     imu = new IMUWrapper(hardwareMap);
@@ -26,7 +29,16 @@ public class SwerveDriveTest extends LinearOpMode {
 
     while (opModeIsActive()) {
       // swerveDrive.updateRaw(telemetry, false, 0,0, -0.5, 0, 1.0, 1.0);
-      swerveDrive.update(telemetry, joystickWrapper, 1, 1);
+
+      if (joystickWrapper.gamepad1GetLeftBumperRaw()) {
+        speed = 0.5;
+        rotSpeed = 0.5;
+      } else {
+        speed = 1;
+        rotSpeed = 1;
+      }
+
+      swerveDrive.update(telemetry, joystickWrapper, speed, rotSpeed);
       telemetry.update();
     }
   }
