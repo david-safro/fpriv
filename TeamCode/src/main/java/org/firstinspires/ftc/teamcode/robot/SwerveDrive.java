@@ -40,14 +40,14 @@ public class SwerveDrive implements IDrive {
       double[] pod2Offsets, double[] pod3Offsets, Telemetry telemetry) {
     pods = new SwervePod[4];
     // ss = swerve servo, se = swerve encoder, sm = swerve motor
-    pods[2] = new SwervePod("ss2", "se2", "sm2", hardwareMap, swervePid0, true, false, GetZeroValues.offset2,
-        pod2Offsets, telemetry);
-    pods[1] = new SwervePod("ss1", "se1", "sm1", hardwareMap, swervePid1, false, false,  GetZeroValues.offset1,
-        pod1Offsets, telemetry);
-    pods[3] = new SwervePod("ss3", "se3", "sm3", hardwareMap, swervePid2, true, false,  GetZeroValues.offset3,
-        pod3Offsets, telemetry);
-    pods[0] = new SwervePod("ss0", "se0", "sm0", hardwareMap, swervePid3, false, false,  GetZeroValues.offset0,
-        pod0Offsets, telemetry);
+    pods[2] = new SwervePod("ss2", "se2", "sm2", hardwareMap, swervePid0, true, false,
+        GetZeroValues.offset2, pod2Offsets, telemetry);
+    pods[1] = new SwervePod("ss1", "se1", "sm1", hardwareMap, swervePid1, false, false,
+        GetZeroValues.offset1, pod1Offsets, telemetry);
+    pods[3] = new SwervePod("ss3", "se3", "sm3", hardwareMap, swervePid2, true, false,
+        GetZeroValues.offset3, pod3Offsets, telemetry);
+    pods[0] = new SwervePod("ss0", "se0", "sm0", hardwareMap, swervePid3, false, false,
+        GetZeroValues.offset0, pod0Offsets, telemetry);
     this.imu = imu;
   }
 
@@ -56,10 +56,13 @@ public class SwerveDrive implements IDrive {
         new double[] { -174.5, 143.8745 }, new double[] { -174.5, -143.8745 }, telemetry);
   }
 
-  /*public SwerveDrive(HardwareMap hardwareMap, IMUWrapper imu, Telemetry telemetry) {
-    this(hardwareMap, imu, new double[] { 1, -1 }, new double[] { 1, 1 },
-            new double[] { -1, 1 }, new double[] { -1, -1 }, telemetry);
-  }*/
+  /*
+   * public SwerveDrive(HardwareMap hardwareMap, IMUWrapper imu, Telemetry
+   * telemetry) { this(hardwareMap,
+   * imu, new double[] { 1, -1 }, new double[] { 1, 1 }, new double[] { -1, 1 },
+   * new double[] { -1, -1 },
+   * telemetry); }
+   */
   @Override
   public void update(Telemetry telemetry, JoystickWrapper joystickWrapper, double speed,
       double rotSpeed) {
@@ -73,14 +76,20 @@ public class SwerveDrive implements IDrive {
       double leftStickY, double rightStickX, double rightStickY, double speed, double rotSpeed) {
     double y = -leftStickY;
     double x = leftStickX;
-    double rx = (Math.abs(rightStickX) < 0.05) ? 0 : rightStickX * rotSpeed;
+
+    Vector rawTrans = new Vector(x, y);
+
+    boolean leftJoystickZero = rawTrans.getMagnitude() < 0.05;
+    boolean rightJoystickZero = Math.abs(rightStickX) < 0.05;
+
+    double rx = rightJoystickZero ? 0 : rightStickX * rotSpeed;
 
     Vector[] podVectors = new Vector[pods.length];
 
     for (int podNum = 0; podNum < pods.length; podNum++) {
       SwervePod pod = pods[podNum];
-      Vector rawTrans = new Vector(x, y);
-      Vector translation = rawTrans.getMagnitude() < 0.05 ? new Vector(0, 0)
+
+      Vector translation = leftJoystickZero ? new Vector(0, 0)
           : rawTrans.rotate(-imu.getHeading()).multiply(speed);
       telemetry.addData("IMU Heading", imu.getHeadingDegrees());
       Vector rotation = (new Vector(pod.getXOffset(), pod.getYOffset()));
@@ -101,7 +110,8 @@ public class SwerveDrive implements IDrive {
     }
     for (int podNum = 0; podNum < pods.length; podNum++) {
       Vector finalVector = podVectors[podNum].divide(maxMagnitude); // Normalize vectors
-      pods[podNum].move(2*Math.PI-finalVector.getArgument(), finalVector.getMagnitude());
+      pods[podNum].move(2 * Math.PI - finalVector.getArgument(), finalVector.getMagnitude(),
+          leftJoystickZero && rightJoystickZero);
     }
   }
 

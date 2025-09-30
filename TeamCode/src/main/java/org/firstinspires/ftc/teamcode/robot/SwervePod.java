@@ -75,7 +75,7 @@ public class SwervePod {
   /**
    * Command this pod to a wheel heading (degrees) and drive power [-1, 1]. Adds
    */
-  public void move(double targetAngleRad, double drivePower) {
+  public void move(double targetAngleRad, double drivePower, boolean ignoreServoAngleChanges) {
 
     telemetry.addData("Raw Pod Angle", Math.toDegrees(targetAngleRad));
     // Current absolute angle from encoder (deg), corrected by calibration offset
@@ -98,12 +98,8 @@ public class SwervePod {
 
     // PIDEx.calculate(setpoint, measurement) -> servo command; clamp to [-1, 1]
     double turnPower = -clamp(turnPID.calculate(setpointDeg, actualDeg), -1.0, 1.0);
-    turnServo.setPower(drivePower == 0 && (desiredDeg == 90.0 || desiredDeg == -90) ? 0 : turnPower); // if
-                                                                                                      // no
-                                                                                                      // joystick
-                                                                                                      // the
-    // servos shouldn't change
-    // angle
+    turnServo.setPower(ignoreServoAngleChanges ? 0 : turnPower); // if no joystick the servos shouldn't
+                                                                 // change angle
 
     // Drive motor after finalizing direction/flip logic
     driveMotor.setPower(drivePower);
