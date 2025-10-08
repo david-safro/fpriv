@@ -79,6 +79,10 @@ public class SwerveDrive implements IDrive {
 
     Vector rawTrans = new Vector(x, y);
 
+    if (rawTrans.getMagnitude() > 1) {
+      rawTrans = rawTrans.divide(rawTrans.getMagnitude());
+    }
+
     boolean leftJoystickZero = rawTrans.getMagnitude() < 0.05;
     boolean rightJoystickZero = Math.abs(rightStickX) < 0.05;
 
@@ -90,7 +94,7 @@ public class SwerveDrive implements IDrive {
       SwervePod pod = pods[podNum];
 
       Vector translation = leftJoystickZero ? new Vector(0, 0)
-          : rawTrans.rotate(-imu.getHeading()).multiply(speed);
+          : rawTrans.rotate(-imu.getHeadingRadians()).multiply(speed);
       telemetry.addData("IMU Heading", imu.getHeadingDegrees());
       Vector rotation = (new Vector(pod.getXOffset(), pod.getYOffset()));
 

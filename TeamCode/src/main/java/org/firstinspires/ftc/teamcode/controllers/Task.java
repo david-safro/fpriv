@@ -5,7 +5,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class Task extends RobotTaskImpl {
   TaskListener _listener;
 
-  private Task(TaskListener _listener) {
+  public Task(TaskListener _listener) {
     this._listener = _listener;
   }
 
