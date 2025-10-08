@@ -1,0 +1,13 @@
+package org.firstinspires.ftc.teamcode.controllers;
+
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+
+public interface IPid2PointListener {
+        void execute(double leftJoystickX, double leftJoystickY, double rightJoystickX);
+
+        Pose2D getCurrentPose();
+
+        Pose2D getTargetPose();
+}
+
+
