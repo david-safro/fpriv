@@ -19,10 +19,10 @@ public class Pid2PointTask extends RobotTaskImpl {
 
   AngleController _headingPID;
 
-  public static double xyKP = 0.1;
+  public static double xyKP = 0.01;
   public static double xyKD = 0.0;
 
-  public static double headingKP = 0.1;
+  public static double headingKP = 0.01;
   public static double headingKD = 0.0;
 
   // custom PID coefficients
@@ -57,21 +57,31 @@ public class Pid2PointTask extends RobotTaskImpl {
       double yError = _listener.getTargetPose().getY(DistanceUnit.INCH)
           - _listener.getCurrentPose().getY(DistanceUnit.INCH);
 
-      double translationAngle = Math.atan2(yError, xError);
+      double translationAngle = Math.atan2(xError, -yError);
       double xyError = Math.sqrt(xError * xError + yError * yError);
 
       double xyPower = _xyPID.calculate(0, -xyError);
 
-      double headingPower = _headingPID.calculate(_listener.getTargetPose().getHeading(AngleUnit.RADIANS),
-          _listener.getCurrentPose().getHeading(AngleUnit.RADIANS));
+
+      telemetry.addData("Target Heading inside execute loop", _listener.getTargetPose().getHeading(AngleUnit.RADIANS));
+      telemetry.addData("Current Heading inside execute loop", _listener.getCurrentPose().getHeading(AngleUnit.RADIANS));
+      double headingPower = -_headingPID.calculate(_listener.getTargetPose().getHeading(AngleUnit.RADIANS),
+          _listener.getCurrentPose().getHeading(AngleUnit.RADIANS));//negative bc counterclockwise is positive
 
       // Clamp outputs to [-1, 1]
 
       xyPower = Range.clip(xyPower, 0, 1);
       headingPower = Range.clip(headingPower, -1, 1);
 
+
+
       double xPower = xyPower * Math.cos(translationAngle);
       double yPower = xyPower * Math.sin(translationAngle);
+      yPower *= -1; //FLIP BECAUSE JOYSTICK Y IS FLIPPED
+
+      telemetry.addData("xPower", xPower);
+      telemetry.addData("yPower", yPower);
+      telemetry.addData("headingPower", headingPower);
 
       _listener.execute(xPower, yPower, headingPower);
     }

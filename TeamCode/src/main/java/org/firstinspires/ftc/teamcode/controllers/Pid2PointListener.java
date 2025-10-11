@@ -1,18 +1,16 @@
 package org.firstinspires.ftc.teamcode.controllers;
 
-public abstract class Pid2PointListener implements IPid2PointListener {
-    /**
-     * @return the acceptable tolerance in INCHES to the target position
-     */
-    double getLateralTolerance() {
-        return 0.5;
-    }
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 
-    /**
-     * @return the acceptable tolerance in degrees to the target heading
-     */
-    double getHeadingToleranceDegrees() {
-        return 2;
-    }
+public interface Pid2PointListener {
+        void execute(double leftJoystickX, double leftJoystickY, double rightJoystickX);
+
+        Pose2D getCurrentPose();
+
+        Pose2D getTargetPose();
+        double getLateralTolerance();
+
+        double getHeadingToleranceDegrees();
 }
+
 

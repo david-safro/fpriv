@@ -77,9 +77,9 @@ public class SwervePod {
    */
   public void move(double targetAngleRad, double drivePower, boolean ignoreServoAngleChanges) {
 
-    telemetry.addData("Raw Pod Angle", Math.toDegrees(targetAngleRad));
+    //telemetry.addData("Raw Pod Angle", Math.toDegrees(targetAngleRad));
     // Current absolute angle from encoder (deg), corrected by calibration offset
-    telemetry.addData("Raw Input Angle ", Math.toDegrees(targetAngleRad));
+    //telemetry.addData("Raw Input Angle ", Math.toDegrees(targetAngleRad));
     double actualDeg = normalizeNeg180To180(getRawAngleDeg() - angleOffsetDeg);
     double desiredDeg = normalizeNeg180To180(Math.toDegrees(targetAngleRad) + 90);
 
@@ -105,10 +105,10 @@ public class SwervePod {
     driveMotor.setPower(drivePower);
 
     if (telemetry != null) {
-      telemetry.addData(servoLabel + " Angle", actualDeg);
-      telemetry.addData(servoLabel + " Target", desiredDeg);
-      telemetry.addData(servoLabel + " Turn Power", turnPower);
-      telemetry.addData(servoLabel + " Motor Power", drivePower);
+      //telemetry.addData(servoLabel + " Angle", actualDeg);
+      //telemetry.addData(servoLabel + " Target", desiredDeg);
+      //telemetry.addData(servoLabel + " Turn Power", turnPower);
+      //telemetry.addData(servoLabel + " Motor Power", drivePower);
     }
   }
 

@@ -88,11 +88,11 @@ public class ServoPodTest extends OpMode {
 
     servoPod.setPower(power);
 
-    telemetry.addData("Encoder Voltage:", servoPodInput.getVoltage());
-    telemetry.addData("Servo Actual:", actual);
-    telemetry.addData("Servo error:", headingError);
-    telemetry.addData("Servo Target:", angle);
-    telemetry.addData("Servo Power", power);
-    telemetry.update();
+    //telemetry.addData("Encoder Voltage:", servoPodInput.getVoltage());
+    //telemetry.addData("Servo Actual:", actual);
+    //telemetry.addData("Servo error:", headingError);
+    //telemetry.addData("Servo Target:", angle);
+    //telemetry.addData("Servo Power", power);
+    //telemetry.update();
   }
 }

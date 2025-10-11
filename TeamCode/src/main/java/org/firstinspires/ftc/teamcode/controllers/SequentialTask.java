@@ -14,6 +14,8 @@ public class SequentialTask extends RobotTaskImpl {
         tasks.add(task);
     }
 
+    public void clear() {tasks.clear();}
+
     @Override
     public void execute(Telemetry telemetry) {
         if (!tasks.isEmpty()) {
