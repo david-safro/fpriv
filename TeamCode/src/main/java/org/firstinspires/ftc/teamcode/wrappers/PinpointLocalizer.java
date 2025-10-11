@@ -25,14 +25,16 @@ public class PinpointLocalizer implements BaseIMU {
      * the left.
      */
     localizer.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD,
-        GoBildaPinpointDriver.EncoderDirection.FORWARD);
+        GoBildaPinpointDriver.EncoderDirection.REVERSED);
+
+    resetPosition();
 
     setHeadingOffset(0);
   }
 
   public PinpointLocalizer(HardwareMap hardwareMap) {
     // TODO: tune offsets for robot defaults
-    this(hardwareMap, 0, 0);
+    this(hardwareMap, 68, -0.005);
   }
 
   public void resetYaw() {

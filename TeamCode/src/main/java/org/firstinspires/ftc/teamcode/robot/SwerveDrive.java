@@ -1,23 +1,19 @@
 package org.firstinspires.ftc.teamcode.robot;
 
 import com.ThermalEquilibrium.homeostasis.Parameters.PIDCoefficients;
-import com.ThermalEquilibrium.homeostasis.Parameters.PIDCoefficientsEx;
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.interfaces.IDrive;
-import org.firstinspires.ftc.teamcode.interfaces.IDrive.DriveMode;
 import org.firstinspires.ftc.teamcode.opmodes.GetZeroValues;
-import org.firstinspires.ftc.teamcode.robot.SwervePod;
-import org.firstinspires.ftc.teamcode.robot.Vector;
-import org.firstinspires.ftc.teamcode.wrappers.IMUWrapper;
+import org.firstinspires.ftc.teamcode.wrappers.BaseIMU;
 import org.firstinspires.ftc.teamcode.wrappers.JoystickWrapper;
 
 @Config
 public class SwerveDrive implements IDrive {
   private SwervePod[] pods;
-  private IMUWrapper imu;
+  private BaseIMU localizer;
 
   public static double kP = 0.005;
   public static double kD = 0.001;
@@ -30,14 +26,14 @@ public class SwerveDrive implements IDrive {
   /**
    * Constructs a SwerveDrive with the specified pods.
    *
-   * @param imu         The IMUWrapper used for orientation and heading.
+   * @param localizer         The IMUWrapper used for orientation and heading.
    * @param pod0Offsets Offsets for the first pod (xOffset, yOffset).
    * @param pod1Offsets Offsets for the second pod (xOffset, yOffset).
    * @param pod2Offsets Offsets for the third pod (xOffset, yOffset).
    * @param pod3Offsets Offsets for the fourth pod (xOffset, yOffset).
    */
-  public SwerveDrive(HardwareMap hardwareMap, IMUWrapper imu, double[] pod0Offsets, double[] pod1Offsets,
-      double[] pod2Offsets, double[] pod3Offsets, Telemetry telemetry) {
+  public SwerveDrive(HardwareMap hardwareMap, BaseIMU localizer, double[] pod0Offsets, double[] pod1Offsets,
+                     double[] pod2Offsets, double[] pod3Offsets, Telemetry telemetry) {
     pods = new SwervePod[4];
     // ss = swerve servo, se = swerve encoder, sm = swerve motor
     pods[2] = new SwervePod("ss2", "se2", "sm2", hardwareMap, swervePid0, true, false,
@@ -48,11 +44,11 @@ public class SwerveDrive implements IDrive {
         GetZeroValues.offset3, pod3Offsets, telemetry);
     pods[0] = new SwervePod("ss0", "se0", "sm0", hardwareMap, swervePid3, false, false,
         GetZeroValues.offset0, pod0Offsets, telemetry);
-    this.imu = imu;
+    this.localizer = localizer;
   }
 
-  public SwerveDrive(HardwareMap hardwareMap, IMUWrapper imu, Telemetry telemetry) {
-    this(hardwareMap, imu, new double[] { 174.5, -143.8745 }, new double[] { 174.5, 143.8745 },
+  public SwerveDrive(HardwareMap hardwareMap, BaseIMU localizer, Telemetry telemetry) {
+    this(hardwareMap, localizer, new double[] { 174.5, -143.8745 }, new double[] { 174.5, 143.8745 },
         new double[] { -174.5, 143.8745 }, new double[] { -174.5, -143.8745 }, telemetry);
   }
 
@@ -94,8 +90,8 @@ public class SwerveDrive implements IDrive {
       SwervePod pod = pods[podNum];
 
       Vector translation = leftJoystickZero ? new Vector(0, 0)
-          : rawTrans.rotate(-imu.getHeadingRadians()).multiply(speed);
-      telemetry.addData("IMU Heading", imu.getHeadingDegrees());
+          : rawTrans.rotate(-localizer.getHeadingRadians()).multiply(speed);
+      telemetry.addData("IMU Heading", localizer.getHeadingDegrees());
       Vector rotation = (new Vector(pod.getXOffset(), pod.getYOffset()));
 
       rotation = rotation.rotate(Math.PI / 2);
