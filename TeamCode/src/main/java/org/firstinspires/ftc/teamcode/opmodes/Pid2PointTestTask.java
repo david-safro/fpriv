@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.wrappers.PinpointLocalizer;
 
 @Config
 @TeleOp
-public class Pid2PointTest extends LinearOpMode {
+public class Pid2PointTestTask extends LinearOpMode {
     JoystickWrapper joystickWrapper;
     SwerveDrive swerveDrive;
     PinpointLocalizer localizer;
