@@ -8,10 +8,10 @@ import org.firstinspires.ftc.teamcode.robot.SwervePod;
 @TeleOp
 public class GetZeroValues extends LinearOpMode {
 
-    public static double offset0 = 114.535 + 62.9 + 24.2 - 25.4;
-    public static double offset1 = 87.49 ;
-    public static double offset2 = 178 - 14.6;
-    public static double offset3 = 164.4 - 53.8 + 31.1;
+    public static double offset0 = -(360 - 288.3273);
+    public static double offset1 = -(360 - 348.9818);
+    public static double offset2 = -(360 - 278.62);
+    public static double offset3 = 34.16;
 
             SwervePod swervePod0;
     SwervePod swervePod1;

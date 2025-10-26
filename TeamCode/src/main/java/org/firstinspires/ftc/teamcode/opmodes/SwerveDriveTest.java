@@ -20,7 +20,6 @@ public class SwerveDriveTest extends LinearOpMode {
   @Override
   public void runOpMode() {
     imu = new PinpointLocalizer(hardwareMap);
-    imu.resetYaw();
 
     swerveDrive = new SwerveDrive(hardwareMap, imu, telemetry);
 
@@ -40,6 +39,8 @@ public class SwerveDriveTest extends LinearOpMode {
       }
 
       swerveDrive.update(telemetry, joystickWrapper, speed, rotSpeed);
+
+      imu.update();
       telemetry.update();
     }
   }

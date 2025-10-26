@@ -51,8 +51,6 @@ public class Pid2PointTestTask extends LinearOpMode {
         lastTargetHeading = targetHeading;
       }
 
-      localizer.update();
-
       telemetry.addData("targetX (in)", targetX);
       telemetry.addData("targetY (in)", targetY);
       telemetry.addData("targetHeading (deg)", targetHeading);
@@ -63,6 +61,7 @@ public class Pid2PointTestTask extends LinearOpMode {
 
       taskList.execute(telemetry);
 
+      localizer.update();
       telemetry.update();
     }
   }

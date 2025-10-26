@@ -22,7 +22,7 @@ public class IMUWrapper implements BaseIMU {
   private double headingOffset = 0;
 
   /**
-   * Initializes the IMU with logo up / USB forward orientation.
+   * Initializes the IMU with logo up / USB right orientation.
    *
    * @param hardwareMap the OpMode's hardwareMap
    */
@@ -31,7 +31,7 @@ public class IMUWrapper implements BaseIMU {
   }
 
   /**
-   * Initializes the IMU with logo up / USB forward orientation.
+   * Initializes the IMU with logo up / USB right orientation.
    *
    * @param hardwareMap the OpMode's hardwareMap
    * @param imuName     the configured name of the IMU

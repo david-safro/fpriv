@@ -15,6 +15,7 @@ import org.firstinspires.ftc.teamcode.controllers.Pid2PointListener;
 import org.firstinspires.ftc.teamcode.controllers.Pid2PointTask;
 import org.firstinspires.ftc.teamcode.controllers.SequentialTask;
 import org.firstinspires.ftc.teamcode.robot.SwerveDrive;
+import org.firstinspires.ftc.teamcode.wrappers.IMUWrapper;
 import org.firstinspires.ftc.teamcode.wrappers.JoystickWrapper;
 import org.firstinspires.ftc.teamcode.wrappers.PinpointLocalizer;
 
@@ -31,6 +32,7 @@ public class Pid2PointTestDirect extends LinearOpMode {
     JoystickWrapper joystickWrapper;
     SwerveDrive swerveDrive;
     PinpointLocalizer localizer;
+    IMUWrapper imuLocalizer;
 
     SequentialTask taskList = new SequentialTask();
 
@@ -42,8 +44,6 @@ public class Pid2PointTestDirect extends LinearOpMode {
 
     BasicPID xyPid;
     BasicPID headingPidInner;
-    AngleController headingPID;
-
 
     @Override
     public void runOpMode() throws InterruptedException {
@@ -54,13 +54,16 @@ public class Pid2PointTestDirect extends LinearOpMode {
         lastTargetHeading = 0;
 
         localizer = new PinpointLocalizer(hardwareMap);
+        imuLocalizer = new IMUWrapper(hardwareMap);
+        imuLocalizer.resetYaw();
+
         swerveDrive = new SwerveDrive(hardwareMap, localizer, telemetry);
+//        swerveDrive = new SwerveDrive(hardwareMap, imuLocalizer, telemetry);
         joystickWrapper = new JoystickWrapper(gamepad1, gamepad2);
 
 
         xyPid = new BasicPID(new PIDCoefficients(xyKP, 0, xyKD));
         headingPidInner = new BasicPID(new PIDCoefficients(headingKP, 0, headingKD));
-        headingPID = new AngleController(headingPidInner);
 
         while (opModeIsActive()) {
 
@@ -82,17 +85,20 @@ public class Pid2PointTestDirect extends LinearOpMode {
             double xyPower = xyPid.calculate(0, -xyError);
 
 
-            telemetry.addData("Target Heading inside execute loop", targetPose.getHeading(AngleUnit.RADIANS));
-            telemetry.addData("Current Heading inside execute loop", localizer.getPose().getHeading(AngleUnit.RADIANS));
-            double headingPower = - headingPID.calculate(targetPose.getHeading(AngleUnit.RADIANS),
-                    localizer.getPose().getHeading(AngleUnit.RADIANS));//negative bc counterclockwise is positive
+            telemetry.addData("Target Heading inside execute loop", targetPose.getHeading(AngleUnit.DEGREES));
+//            telemetry.addData("Current Heading inside execute loop", imuLocalizer.getHeadingDegrees());
+            telemetry.addData("Current Heading inside execute loop", imuLocalizer.getHeadingRadians());
+            double headingPower = - headingPidInner.calculate(targetPose.getHeading(AngleUnit.DEGREES),
+                    localizer.getPose().getHeading(AngleUnit.DEGREES));//negative bc counterclockwise is positive
+//            double headingPower = -(headingPidInner.calculate(targetPose.getHeading(AngleUnit.DEGREES),
+//                    imuLocalizer.getHeadingDegrees()));//negative bc counterclockwise is positive
+
+            telemetry.addData("Heading Error: ", targetPose.getHeading(AngleUnit.DEGREES) - imuLocalizer.getHeadingDegrees());
 
             // Clamp outputs to [-1, 1]
 
             xyPower = Range.clip(xyPower, 0, 1);
             headingPower = Range.clip(headingPower, -1, 1);
-
-
 
             double xPower = xyPower * Math.cos(translationAngle);
             double yPower = xyPower * Math.sin(translationAngle);
@@ -105,6 +111,8 @@ public class Pid2PointTestDirect extends LinearOpMode {
             swerveDrive.updateRaw(telemetry, false, xPower, yPower,
                     headingPower, 0, 0.5, 0.5);
 
+            localizer.update();
+            telemetry.update();
         }
     }
 }
