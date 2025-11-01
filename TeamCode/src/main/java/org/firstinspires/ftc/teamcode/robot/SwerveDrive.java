@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.wrappers.JoystickWrapper;
 @Config
 public class SwerveDrive implements IDrive {
   private SwervePod[] pods;
-  private BaseIMU localizer;
+  protected BaseIMU localizer;
 
   public static double kP = 0.005;
   public static double kD = 0.001;

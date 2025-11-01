@@ -5,6 +5,7 @@ import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.robot.AngleSwerveDrive;
 import org.firstinspires.ftc.teamcode.robot.SwerveDrive;
 import org.firstinspires.ftc.teamcode.wrappers.JoystickWrapper;
 import org.firstinspires.ftc.teamcode.wrappers.PinpointLocalizer;
@@ -12,7 +13,7 @@ import org.firstinspires.ftc.teamcode.wrappers.PinpointLocalizer;
 @TeleOp
 public class LocalizationTest extends LinearOpMode {
   JoystickWrapper joystickWrapper;
-  SwerveDrive swerveDrive;
+  AngleSwerveDrive swerveDrive;
   PinpointLocalizer localizer;
   double speed, rotSpeed;
 
@@ -23,7 +24,7 @@ public class LocalizationTest extends LinearOpMode {
     waitForStart();
 
     localizer = new PinpointLocalizer(hardwareMap);
-    swerveDrive = new SwerveDrive(hardwareMap, localizer, telemetry);
+    swerveDrive = new AngleSwerveDrive(hardwareMap, localizer, telemetry);
     joystickWrapper = new JoystickWrapper(gamepad1, gamepad2);
 
     while (opModeIsActive()) {

@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
-import com.ThermalEquilibrium.homeostasis.Controllers.Feedback.AngleController;
 import com.ThermalEquilibrium.homeostasis.Controllers.Feedback.BasicPID;
 import com.ThermalEquilibrium.homeostasis.Parameters.PIDCoefficients;
 import com.acmerobotics.dashboard.FtcDashboard;
@@ -13,8 +12,6 @@ import com.qualcomm.robotcore.util.Range;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
-import org.firstinspires.ftc.teamcode.controllers.Pid2PointListener;
-import org.firstinspires.ftc.teamcode.controllers.Pid2PointTask;
 import org.firstinspires.ftc.teamcode.controllers.SequentialTask;
 import org.firstinspires.ftc.teamcode.robot.SwerveDrive;
 import org.firstinspires.ftc.teamcode.wrappers.IMUWrapper;
@@ -45,7 +42,7 @@ public class Pid2PointTestDirect extends LinearOpMode {
     Pose2D targetPose = new Pose2D(DistanceUnit.INCH,targetX, targetY, AngleUnit.DEGREES, targetHeading);
 
     BasicPID xyPid;
-    BasicPID headingPidInner;
+    BasicPID headingPid;
 
     TelemetryPacket packet = new TelemetryPacket();
     FtcDashboard dashboard = FtcDashboard.getInstance();
@@ -66,7 +63,7 @@ public class Pid2PointTestDirect extends LinearOpMode {
 
 
         xyPid = new BasicPID(new PIDCoefficients(xyKP, 0, xyKD));
-        headingPidInner = new BasicPID(new PIDCoefficients(headingKP, 0, headingKD));
+        headingPid = new BasicPID(new PIDCoefficients(headingKP, 0, headingKD));
 
         waitForStart();
 
@@ -93,7 +90,7 @@ public class Pid2PointTestDirect extends LinearOpMode {
 //            telemetry.addData("Target Heading inside execute loop", targetPose.getHeading(AngleUnit.DEGREES));
 ////            telemetry.addData("Current Heading inside execute loop", imuLocalizer.getHeadingDegrees());
 //            telemetry.addData("Current Heading inside execute loop", imuLocalizer.getHeadingRadians());
-            double headingPower = - headingPidInner.calculate(targetPose.getHeading(AngleUnit.DEGREES),
+            double headingPower = - headingPid.calculate(targetPose.getHeading(AngleUnit.DEGREES),
                     localizer.getPose().getHeading(AngleUnit.DEGREES));//negative bc counterclockwise is positive
 //            double headingPower = -(headingPidInner.calculate(targetPose.getHeading(AngleUnit.DEGREES),
 //                    imuLocalizer.getHeadingDegrees()));//negative bc counterclockwise is positive
