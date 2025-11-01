@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -13,6 +15,9 @@ public class LocalizationTest extends LinearOpMode {
   SwerveDrive swerveDrive;
   PinpointLocalizer localizer;
   double speed, rotSpeed;
+
+  TelemetryPacket packet = new TelemetryPacket();
+  FtcDashboard dashboard = FtcDashboard.getInstance();
   @Override
   public void runOpMode() throws InterruptedException {
     waitForStart();
@@ -26,6 +31,10 @@ public class LocalizationTest extends LinearOpMode {
       telemetry.addData("X (in)", localizer.getX());
       telemetry.addData("Y (in)", localizer.getY());
       telemetry.addData("Heading (deg)", localizer.getHeadingDegrees());
+
+      packet.put("X (in)", localizer.getX());
+      packet.put("Y (in)", localizer.getY());
+      packet.put("Heading (deg)", localizer.getHeadingDegrees());
       if (joystickWrapper.gamepad1GetLeftBumperRaw()) {
         speed = 0.5;
         rotSpeed = 0.5;
@@ -36,6 +45,7 @@ public class LocalizationTest extends LinearOpMode {
 
       swerveDrive.update(telemetry, joystickWrapper, speed, rotSpeed);
       telemetry.update();
+      dashboard.sendTelemetryPacket(packet);
     }
   }
 }

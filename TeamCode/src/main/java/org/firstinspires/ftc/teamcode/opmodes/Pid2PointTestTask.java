@@ -30,7 +30,6 @@ public class Pid2PointTestTask extends LinearOpMode {
 
   @Override
   public void runOpMode() throws InterruptedException {
-    waitForStart();
 
     lastTargetX = 0;
     lastTargetY = 0;
@@ -39,6 +38,8 @@ public class Pid2PointTestTask extends LinearOpMode {
     localizer = new PinpointLocalizer(hardwareMap);
     swerveDrive = new SwerveDrive(hardwareMap, localizer, telemetry);
     joystickWrapper = new JoystickWrapper(gamepad1, gamepad2);
+
+    waitForStart();
 
     while (opModeIsActive()) {
       if (targetX != lastTargetX || targetY != lastTargetY || targetHeading != lastTargetHeading) {
